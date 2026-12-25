@@ -1,0 +1,19 @@
+PASS 1 short severe spike rejected
+PASS 2 19ms moderate spike rejected
+PASS 3 20ms fast advisory; 500ms recovery
+PASS 4 sustained >7A advisory at 2000ms
+PASS 5 reverse fault remains latched beyond 500ms; explicit safe reset
+PASS 6 reverse fast advisory then fault priority
+PASS 7 strict equal-threshold boundaries
+PASS 8 contiguous sustained threshold required
+PASS 9 rollover, duplicate and stale timestamps
+PASS 10 invalid/missing samples reset intervals; preserve prior state
+PASS 11 configurable times and calibrated zero
+PASS 12 invalid configurations rejected
+PASS 13 elapsed counter saturates during long fault
+PASS 14 reset refused above +/-6.5 A; accepted exactly -6.5 A
+PASS 15 reset refuses stale, invalid, duplicate, missing and gap data
+PASS 16 16-reading average rejects isolated sample and invalid or short batches
+PASS 17 callback acquires all 16 readings each 1 ms call
+PASS 18 exact fraction comparisons avoid rounding near thresholds
+ALL 18 HOST TEST CASES PASSED (no MCU/hardware validation)

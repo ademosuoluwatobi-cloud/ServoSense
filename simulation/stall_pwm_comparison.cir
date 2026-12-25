@@ -1,0 +1,22 @@
+* ServoSense R3.3 idealized 10A stall at 20% duty, 20kHz.
+* E_back=0V stalled rotor, 0.4765ohm winding + 3.5mohm inline shunt,
+* 200uH assumed motor inductance; total 0.48ohm. R and L illustrative,
+* not measured motor data. Ideal unipolar PWM, synchronous slow decay
+* zero voltage freewheel, no bus delivery in off interval, no switching loss.
+* Old sensor: 3.5mohm supply-side shunt in equivalent separate 24V branch,
+* not in series with motor model (avoids counting both shunts simultaneously).
+* Input current is derived by conservation for ideal switching: PWM*I winding.
+VGATE gate 0 PULSE(0 1 0 1n 1n 9.999u 50u)
+VMAIN supply 0 DC 24
+R_OLD_SHUNT supply bus_internal 0.0035
+B_BUS_DRAW bus_internal 0 I=V(gate)*I(VMETER)
+B_MOTOR drive 0 V=24*V(gate)
+R_INLINE drive winding 0.0035
+L_WIND winding mid 200u
+R_WIND mid stall 0.4765
+VEMF stall meter DC 0
+VMETER meter 0 DC 0
+B_INLINE_ADC inline_adc 0 V=max(0,min(3.3,1.65+20*V(drive,winding)))
+B_OLD_ADC old_adc 0 V=max(0,min(3.3,1.65+20*V(supply,bus_internal)))
+.tran 0.2u 6m
+.end

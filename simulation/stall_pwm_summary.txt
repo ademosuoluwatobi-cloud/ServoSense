@@ -1,0 +1,14 @@
+PASS - ngspice ideal PWM locked rotor comparison and actual compiled C steady-state replay
+Assumptions: 24 V bus, 20 kHz switching (50 us period), 20% duty (10 us on), stalled rotor back EMF = 0 V.
+Motor winding R=0.4765 ohm, L=200 uH; 3.5 milliohm in-line shunt gives total 0.48 ohm, L/R=0.4167 ms. Illustrative, not measured.
+Ideal unipolar drive/slow decay: winding receives 24 V on and 0 V freewheeling. Old supply sensor branch models ideal bus current PWM * winding current.
+Assume same nominal shunt gain 70 mV/A for comparison, centered at 1.65 V; no real-switch voltage drops, diode/driver losses, bus-capacitor dynamics or PWM rejection.
+Actual ngspice simulation 33,321 adaptive points over 6.00 ms.
+Input-current conservation residual: max 2.140 mA; time-weighted mean absolute 0.235 uA (adaptive switching solver tolerance).
+Steady-state window [4,5] ms: true time-weighted inline mean 9.9999 A (min 9.525, max 10.486); supply mean 2.0009 A.
+Measured on-duty mean 19.9934% (target 20%); supply current is zero during ideal freewheel.
+16 midpoint ADC readings per millisecond: inline sampled mean 10.0080 A; supply sampled mean 2.5321 A.
+The 16-sample uniform cadence is 16 ksample/s (62.5us); not synchronized with the 20kHz PWM, so only four phases repeat and supply pulse sampling aliases.
+Compiled C replay: repeated steady-state 1ms batch for 2100 ms; inline ADVISORY at 2001 ms (2s qualification); supply channel remains NORMAL.
+This demonstrates why the old supply-side sensor underreports winding current at partial duty in this ideal recirculating topology. The exact old reading is layout/PWM/sampling dependent.
+No 2s transient or validated thermal/hardware behavior: replay repeats steady-state model batch. MCU sampling, ADC calibration, PWM-synchronization, analog bandwidth, braking/regeneration and mechanical/thermal behavior need bench validation.

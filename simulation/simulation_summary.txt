@@ -1,0 +1,28 @@
+PASS - actual ngspice transient and compiled C batch classifier replay
+Adaptive ngspice transient points: 60,264; replayed 6,000 1ms batches (96,000 interpolated ADC readings).
+Ideal mean-current range: -13.500 A to 14.000 A.
+Nominal mean-sense range: 0.705-2.630 V; 1.65 V zero; 70 mV/A.
+One batch represents the preceding millisecond. Step begins at integer ms; the first fully affected average completes one ms later.
+Positive-only comparator divider: 2.417582 V (~10.965 A).
+Short +14 A 3 ms spike and +11.8 A 19 ms spike both remain NORMAL.
+Fast advisory at 321 ms; 500 ms recovery at 901 ms.
+Sustained +8 A advisory at 3001 ms; recovery at 3701 ms.
+Reverse fault at 3806 ms. Reset at 3807 ms refused during overload.
+FAULT remained latched after more than 500 ms below recovery threshold; explicit safe reset at 4600 ms accepted.
+Reverse advisory/fault at 4721/4766 ms; explicit reset at 5350 ms accepted.
+Positive fault at 5406 ms; explicit reset at 5950 ms accepted.
+Every observed transition equals expected default timing:
+     1 ms -> NORMAL
+   321 ms -> ADVISORY
+   901 ms -> NORMAL
+  3001 ms -> ADVISORY
+  3701 ms -> NORMAL
+  3806 ms -> FAULT
+  4600 ms -> NORMAL
+  4721 ms -> ADVISORY
+  4766 ms -> FAULT
+  5350 ms -> NORMAL
+  5406 ms -> FAULT
+  5950 ms -> NORMAL
+Raw positive comparator asserts on short positive spikes and does not detect negative excursions.
+Ideal bipolar current profile, ideal shunt/amplifier and interpolated ADC values. No MCU deployment or physical validation.

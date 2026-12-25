@@ -1,0 +1,4 @@
+(fp_lib_table (version 7)
+  (lib (name "ServoSense") (type "KiCad") (uri "${KIPRJMOD}/ServoSense.pretty") (options "") (descr "Project-local manufacturer geometry"))
+)
+

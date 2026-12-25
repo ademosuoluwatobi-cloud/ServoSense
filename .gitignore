@@ -1,0 +1,11 @@
+*.kicad_prl
+*.lck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+__pycache__/
+*.exe
+.env
+config.yaml
+*.key
+*.log

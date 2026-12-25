@@ -1,0 +1,5 @@
+time_ms,adc_mv,state,status,reset_request,reset_accepted
+3807,705,FAULT,OK,1,0
+4600,1202,NORMAL,OK,1,1
+5350,2000,NORMAL,OK,1,1
+5950,1930,NORMAL,OK,1,1

@@ -1,0 +1,21 @@
+* ServoSense R3.3 ideal bidirectional transient. NOT a vendor/thermal model.
+* Rshunt 3.5mOhm, INA240A1 gain 20, 1.65V nominal zero, 3.3V ADC range.
+* Positive-only hardware comparator illustrated using R107=1k, C117=100n,
+* 3.65k/10k nominal divider and 100n threshold cap. Comparator not a timed state.
+* Timings after sampling at 1ms are evaluated in actual compiled C replay.
+* Default ADC magnitude thresholds: fast >11000mA/20ms,
+* sustained >7000mA/2000ms, fault >12500mA/5ms,
+* recovery <6500mA/500ms.
+VMAIN supply 0 DC 24
+VLOGIC vlogic 0 DC 3.3
+RSHUNT supply load 0.0035
+ILOAD load 0 PWL(0.000000000 3.0000 0.099999000 3.0000 0.100000000 14.0000 0.102999000 14.0000 0.103000000 3.0000 0.199999000 3.0000 0.200000000 11.8000 0.218999000 11.8000 0.219000000 3.0000 0.299999000 3.0000 0.300000000 11.5000 0.329999000 11.5000 0.330000000 6.7000 0.399999000 6.7000 0.400000000 6.0000 0.999999000 6.0000 1.000000000 8.0000 3.199999000 8.0000 3.200000000 6.0000 3.799999000 6.0000 3.800000000 -13.5000 3.809999000 -13.5000 3.810000000 -6.0000 4.049999000 -6.0000 4.050000000 -6.5000 4.059999000 -6.5000 4.060000000 -6.4000 4.699999000 -6.4000 4.700000000 -11.5000 4.759999000 -11.5000 4.760000000 -13.0000 4.799999000 -13.0000 4.800000000 5.0000 5.399999000 5.0000 5.400000000 13.5000 5.409999000 13.5000 5.410000000 4.0000 5.999999000 4.0000 6.000000000 4.0000)
+BAMP sense 0 V = max(0,min(3.3,1.65+20*V(supply,load)))
+RFILTER sense filtered 1000
+CFILTER filtered 0 100n
+RUP vlogic threshold 3650
+RDOWN threshold 0 10000
+CTHRESH threshold 0 100n
+BCOMP cmp_raw 0 V = 3.3*(V(filtered)>V(threshold))
+.tran 100u 6
+.end
