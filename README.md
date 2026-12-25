@@ -8,11 +8,15 @@
 
 Designed by **Oluwatobi Peter Ademosu**
 
-[![Watch the ServoSense demonstration](docs/ServoSense_Thumbnail.png)](https://youtu.be/8wqOjBK1fr8)
-
-[Watch the complete video](https://youtu.be/8wqOjBK1fr8) · [Read the project report](docs/ServoSense_Project_Documentation.pdf) · [Verification](docs/ServoSense_Verification.md)
+[Watch on YouTube](https://youtu.be/8wqOjBK1fr8) · [Read the project report](docs/ServoSense_Project_Documentation.pdf) · [Verification](docs/ServoSense_Verification.md)
 
 </div>
+
+## Full video demonstration
+
+https://github.com/user-attachments/assets/5275c322-422b-4be6-bf68-4368b510bd44
+
+*Play the full 3:53 demonstration directly here, or [watch the original 1080p version on YouTube](https://youtu.be/8wqOjBK1fr8).*
 
 > **Design and simulation prototype.** The PCB has not been manufactured or bench tested. 10 A per motor is a calculated design target; 7 A is the provisional continuous limit until the cooling is tested. The diagnostic code has passed host tests, not a deployment to a Raspberry Pi Pico.
 
@@ -46,7 +50,9 @@ The controller combines two brushed DC motor channels, four servo interfaces, a 
 
 ## Simulation and movement
 
-<!-- GIF_PREVIEW -->
+![ServoSense CAD illustration and simulated overload](docs/ServoSense_Simulation_Preview.gif)
+
+*CAD illustration and simulated overload; not bench footage.*
 
 The full video above contains a CAD illustration of the Aurora Robotics arm and simulated overload behavior. The arm illustrates the use case; ServoSense has not been physically connected to it.
 
