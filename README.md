@@ -4,11 +4,23 @@
 
 ### Robotic Manipulator Controller
 
-**OpenEDA Challenge 2026-27 · Robotics & Autonomous Systems · R3.3**
+**OpenEDA Challenge 2026–27 · Robotics & Autonomous Systems · Revision R3.3**
+
+![ServoSense project presentation thumbnail](docs/ServoSense_Thumbnail.png)
+
+[![KiCad](https://img.shields.io/badge/KiCad-10.0.9-314CB0?style=for-the-badge&logo=kicad)](hardware/Placement_Rev31.kicad_pro)
+[![Raspberry Pi Pico](https://img.shields.io/badge/Raspberry%20Pi-Pico-A22846?style=for-the-badge&logo=raspberrypi)](#design-at-a-glance)
+[![ngspice](https://img.shields.io/badge/ngspice-Transient%20Simulation-0D9488?style=for-the-badge)](simulation/README.md)
+[![C11](https://img.shields.io/badge/C11-18%2F18%20Host%20Tests-2D8659?style=for-the-badge&logo=c)](firmware/host_test_results.txt)
+[![YouTube](https://img.shields.io/badge/YouTube-Full%20Demo-FF0000?style=for-the-badge&logo=youtube)](https://youtu.be/8wqOjBK1fr8)
+[![Design report](https://img.shields.io/badge/Documentation-Project%20Report-2563EB?style=for-the-badge)](docs/ServoSense_Project_Documentation.pdf)
+[![Verification](https://img.shields.io/badge/Verification-Software%20Checks-475569?style=for-the-badge)](docs/ServoSense_Verification.md)
+
+**A 24 V, dual-channel brushed DC motor controller featuring bidirectional inline winding-current sensing, time-qualified overload diagnostics and four servo interfaces.**
 
 Designed by **Oluwatobi Peter Ademosu**
 
-[Watch on YouTube](https://youtu.be/8wqOjBK1fr8) · [Read the project report](docs/ServoSense_Project_Documentation.pdf) · [Verification](docs/ServoSense_Verification.md)
+[Live project video](#full-video-demonstration) · [PCB views](#design-at-a-glance) · [Simulation results](#simulation-and-movement) · [Verified outcomes](#verified-outcomes) · [Editable hardware](#open-the-editable-hardware)
 
 </div>
 
@@ -18,6 +30,7 @@ https://github.com/user-attachments/assets/5275c322-422b-4be6-bf68-4368b510bd44
 
 *Play the full 3:53 demonstration directly here, or [watch the original 1080p version on YouTube](https://youtu.be/8wqOjBK1fr8).*
 
+> [!IMPORTANT]
 > **Design and simulation prototype.** The PCB has not been manufactured or bench tested. 10 A per motor is a calculated design target; 7 A is the provisional continuous limit until the cooling is tested. The diagnostic code has passed host tests, not a deployment to a Raspberry Pi Pico.
 
 ## Why ServoSense?
@@ -48,6 +61,8 @@ The controller combines two brushed DC motor channels, four servo interfaces, a 
 | ![F.Cu](docs/Views/ServoSense_R33_F_Cu.png) | ![B.Cu](docs/Views/ServoSense_R33_B_Cu.png) |
 | [Inner copper 1](docs/Views/ServoSense_R33_In1_Cu.png) | [Inner copper 2](docs/Views/ServoSense_R33_In2_Cu.png) |
 
+[Open the editable KiCad project](hardware/Placement_Rev31.kicad_pro) · [Bill of materials](docs/ServoSense_R33_BOM.csv) · [Electrical and physical verification](docs/ServoSense_Verification.md#1-kicad-checks)
+
 ## Simulation and movement
 
 ![ServoSense CAD illustration and simulated overload](docs/ServoSense_Simulation_Preview.gif)
@@ -57,6 +72,8 @@ The controller combines two brushed DC motor channels, four servo interfaces, a 
 The full video above contains a CAD illustration of the Aurora Robotics arm and simulated overload behavior. The arm illustrates the use case; ServoSense has not been physically connected to it.
 
 ### 1. Inline current versus supply current
+
+**Key observation:** the simulated in-line winding current is approximately 5× the ideal supply-side equivalent at 20% PWM duty in this specific illustrative locked-rotor case.
 
 ![Measured simulated PWM comparison plot](simulation/stall_pwm_comparison.png)
 
@@ -82,6 +99,8 @@ The C11 diagnostic qualifies advisory/fault thresholds over time, averages 16 AD
 
 Native KiCad schematic-parity also reports 154 non-electrical metadata/board-only/BOM-attribute warnings. All reported categories and the exact frozen PCB SHA are documented in the [verification record](docs/ServoSense_Verification.md). Warning counts, cooling, ADC calibration, safe motor integration and actual thermal behavior must be evaluated before manufacturing or hardware operation.
 
+[Full verification record](docs/ServoSense_Verification.md) · [Host tests](firmware/host_test_results.txt) · [Reproduce the simulations](simulation/README.md)
+
 ## Repository structure
 
 ```text
@@ -106,4 +125,9 @@ Copy `firmware/` and `simulation/` files into a single scratch directory: archiv
 
 Agent-EDA contributed the initial architecture, component research, a simple simulator probe and preliminary editable schematic test circuits. The final engineering design, independent checks and simulations used other tools and author review. The later bounded Agent-EDA review attempts yielded no new engineering outputs. See the [verification and attribution record](docs/ServoSense_Verification.md#3-agent-eda-provenance) for an accurate breakdown.
 
-**Author:** Oluwatobi Peter Ademosu. This is an individual OpenEDA Challenge entry. Aurora Robotics arm imagery is used as an illustration of the application context. Original source is published for inspection; no license granting reuse rights has been selected.
+**Author:** Oluwatobi Peter Ademosu  
+Electrical & Electronics Engineer · Embedded Systems · Robotics · Edge AI
+
+[Portfolio](https://oluwatobiademosu.lovable.app/) · [GitHub profile](https://github.com/ademosuoluwatobi-cloud) · [YouTube demo](https://youtu.be/8wqOjBK1fr8)
+
+This is an individual OpenEDA Challenge entry. Aurora Robotics arm imagery is used as an illustration of the application context. Original source is published for inspection; no license granting reuse rights has been selected.
